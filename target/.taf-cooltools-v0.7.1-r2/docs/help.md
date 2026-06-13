@@ -1,4 +1,4 @@
-cooltools 0.7.1 - TAFFISH tool app
+cooltools 0.7.1-r2 - TAFFISH tool app
 
 Usage:
   taf-cooltools --help

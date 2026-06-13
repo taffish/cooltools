@@ -9,8 +9,8 @@ contact maps stored in `.cool` / `.mcool` format.
 - name: `cooltools`
 - command: `taf-cooltools`
 - kind: `tool`
-- TAFFISH version: `0.7.1-r1`
-- container image: `ghcr.io/taffish/cooltools:0.7.1-r1`
+- TAFFISH version: `0.7.1-r2`
+- container image: `ghcr.io/taffish/cooltools:0.7.1-r2`
 - upstream: `open2c/cooltools` tag `v0.7.1`
 - runtime: Python 3.10
 - app license: Apache-2.0
@@ -129,7 +129,7 @@ cooler table updates.
 
 ## Boundaries
 
-r1 is an offline cooltools analysis runtime once user input files exist. It
+r2 is an offline cooltools analysis runtime once user input files exist. It
 does not map sequencing reads, create `.pairs` files, build `.cool` files from
 alignments, convert `.hic` files, call an end-to-end Hi-C pipeline, or provide
 an interactive visualization service. Pair generation, matrix construction,
@@ -158,7 +158,9 @@ data path, not biological correctness on production Hi-C datasets.
 Native `linux/amd64` and `linux/arm64` builds are intended. The image uses a
 Python 3.10 virtual environment and fixed major numerical dependencies to avoid
 drift from future NumPy/pandas releases. No GPU, device, service, or special
-container runtime arguments are required.
+container runtime arguments are required. Release `0.7.1-r2` keeps upstream
+cooltools 0.7.1 unchanged and adds the missing TBB runtime library needed by
+amd64 Python wheels during dynamic-library validation.
 
 ## Documentation
 

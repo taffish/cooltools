@@ -42,6 +42,7 @@ RUN set -eux; \
             build-essential \
             ca-certificates \
             curl \
+            libtbb12 \
             libopenblas-dev \
             pkg-config \
             tar; then \
@@ -156,6 +157,7 @@ RUN set -eux; \
             libgfortran5 \
             libgomp1 \
             libopenblas0-pthread \
+            libtbb12 \
             libstdc++6; then \
         break; \
       fi; \
