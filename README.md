@@ -1,47 +1,33 @@
 # cooltools
 
-TAFFISH wrapper for [cooltools](https://github.com/open2c/cooltools) 0.7.1,
-the Open2C command-line and Python toolkit for analyzing Hi-C and Micro-C
-contact maps stored in `.cool` / `.mcool` format.
+cooltools calculates coverage, expected contacts and insulation scores from Hi-C and Micro-C contact maps.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `cooltools`
-- command: `taf-cooltools`
-- kind: `tool`
-- TAFFISH version: `0.7.1-r2`
-- container image: `ghcr.io/taffish/cooltools:0.7.1-r2`
-- upstream: `open2c/cooltools` tag `v0.7.1`
-- runtime: Python 3.10
-- app license: Apache-2.0
-- upstream license: MIT
+**TAFFISH Tool** · `cooltools` · `0.7.1-r2` · [Upstream](https://cooltools.readthedocs.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/cooltools/0.7.1-r2/)
 
-## What Is Included
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-The image installs cooltools 0.7.1 from the PyPI source distribution with a
-verified SHA256 checksum. The runtime includes the upstream `cooltools` CLI,
-the `cooler` CLI, and the Python libraries needed by cooltools, including
-cooler, bioframe, NumPy, pandas, SciPy, scikit-learn, scikit-image, numba,
-matplotlib, click, joblib, and multiprocess.
+## Installation
 
-The packaged upstream command surface includes:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-- `coverage`
-- `expected-cis`, `expected-trans`
-- `insulation`
-- `eigs-cis`, `eigs-trans`
-- `saddle`
-- `dots`
-- `pileup`
-- `virtual4c`
-- `random-sample`
-- `rearrange`
-- `genome binnify`, `genome digest`, `genome gc`, `genome fetch-chromsizes`,
-  `genome genecov`
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-A tiny synthetic `.cool` generator is installed at
-`/opt/cooltools/share/testdata/cooltools_smoke.py` for smoke validation and
-debugging examples.
+```sh
+taf update
+taf install cooltools 0.7.1-r2
+```
+
+## Quick Start
+
+Place the single-resolution Cooler contact matrix `sample.cool` in your working directory.
+
+```sh
+taf-cooltools-v0.7.1-r2 cooltools coverage --ignore-diags 0 sample.cool -o sample.coverage.tsv
+```
+
+Open `sample.coverage.tsv` to inspect raw contact coverage by bin.
 
 ## Usage
 
@@ -79,7 +65,7 @@ subcommand, not a standalone executable in the container. For default-command
 options that begin with `-`, put `--` before them so the TAFFISH wrapper passes
 the option to upstream `cooltools`.
 
-## Common Workflows
+### Common Workflows
 
 Calculate raw bin coverage from a cooler:
 
@@ -116,7 +102,21 @@ Run a Python API check:
 taf-cooltools python -c '"import cooltools, cooler; print(cooltools.__version__)"'
 ```
 
-## Inputs And Outputs
+### Documentation
+
+- Official documentation: <https://cooltools.readthedocs.io/>
+- CLI reference: <https://cooltools.readthedocs.io/en/latest/cli.html>
+- Upstream repository: <https://github.com/open2c/cooltools>
+
+### TAFFISH help
+
+```sh
+taf-cooltools-v0.7.1-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/cooltools/0.7.1-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
 
 Cooltools expects contact matrices in `.cool` or `.mcool` format. Multi-resolution
 coolers use the standard cooler group syntax, for example
@@ -127,7 +127,66 @@ chrom-size tables, FASTA files, expected tables, phasing tracks, or feature
 tables. Outputs are subcommand-specific TSV, BED-like, BEDPE-like, bigWig, or
 cooler table updates.
 
-## Boundaries
+## Technical Details
+
+Release: [v0.7.1-r2](https://github.com/taffish/cooltools/tree/v0.7.1-r2) · [Package manifest](https://github.com/taffish/cooltools/blob/cd1bf704b121f500b27c4e04e04b8794b4198c66/taffish.toml) · Image: `ghcr.io/taffish/cooltools:0.7.1-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [cooltools](https://github.com/open2c/cooltools) 0.7.1,
+the Open2C command-line and Python toolkit for analyzing Hi-C and Micro-C
+contact maps stored in `.cool` / `.mcool` format.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- name: `cooltools`
+- command: `taf-cooltools`
+- kind: `tool`
+- TAFFISH version: `0.7.1-r2`
+- container image: `ghcr.io/taffish/cooltools:0.7.1-r2`
+- upstream: `open2c/cooltools` tag `v0.7.1`
+- runtime: Python 3.10
+- app license: Apache-2.0
+- upstream license: MIT
+
+</details>
+
+<details>
+<summary>What Is Included</summary>
+
+The image installs cooltools 0.7.1 from the PyPI source distribution with a
+verified SHA256 checksum. The runtime includes the upstream `cooltools` CLI,
+the `cooler` CLI, and the Python libraries needed by cooltools, including
+cooler, bioframe, NumPy, pandas, SciPy, scikit-learn, scikit-image, numba,
+matplotlib, click, joblib, and multiprocess.
+
+The packaged upstream command surface includes:
+
+- `coverage`
+- `expected-cis`, `expected-trans`
+- `insulation`
+- `eigs-cis`, `eigs-trans`
+- `saddle`
+- `dots`
+- `pileup`
+- `virtual4c`
+- `random-sample`
+- `rearrange`
+- `genome binnify`, `genome digest`, `genome gc`, `genome fetch-chromsizes`,
+  `genome genecov`
+
+A tiny synthetic `.cool` generator is installed at
+`/opt/cooltools/share/testdata/cooltools_smoke.py` for smoke validation and
+debugging examples.
+
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 r2 is an offline cooltools analysis runtime once user input files exist. It
 does not map sequencing reads, create `.pairs` files, build `.cool` files from
@@ -153,7 +212,10 @@ availability, Python imports, `cooler info`, `cooltools coverage`, and
 `cooltools genome binnify`. They verify the packaged runtime and a minimal real
 data path, not biological correctness on production Hi-C datasets.
 
-## Platform Notes
+</details>
+
+<details>
+<summary>Platform Notes</summary>
 
 Native `linux/amd64` and `linux/arm64` builds are intended. The image uses a
 Python 3.10 virtual environment and fixed major numerical dependencies to avoid
@@ -162,15 +224,21 @@ container runtime arguments are required. Release `0.7.1-r2` keeps upstream
 cooltools 0.7.1 unchanged and adds the missing TBB runtime library needed by
 amd64 Python wheels during dynamic-library validation.
 
-## Documentation
+</details>
 
-- Official documentation: <https://cooltools.readthedocs.io/>
-- CLI reference: <https://cooltools.readthedocs.io/en/latest/cli.html>
-- Upstream repository: <https://github.com/open2c/cooltools>
+## License and Citation
 
-## Citation
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Citation
 
 Open2C, Abdennur N, Abraham S, Fudenberg G, Flyamer IM, Galitsyna AA,
 Goloborodko A, Imakaev M, Oksuz BA, Venev SV. Cooltools: enabling
 high-resolution Hi-C analysis in Python. bioRxiv (2022).
 doi: `10.1101/2022.10.31.514564`.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
