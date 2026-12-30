@@ -8,6 +8,10 @@ cooltools calculates coverage, expected contacts and insulation scores from Hi-C
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**cooltools 0.7.1** provides `cooltools` for analysis and `cooler` for matrix files. Choose the executable after the launcher and follow it with a subcommand, such as `cooltools coverage`. Use `python` for **Python 3.10.20** scripts with `import cooltools`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
