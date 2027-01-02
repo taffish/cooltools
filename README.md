@@ -2,9 +2,14 @@
 
 cooltools calculates coverage, expected contacts and insulation scores from Hi-C and Micro-C contact maps.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+cooltools is developed by the [cooltools project](https://cooltools.readthedocs.io/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `cooltools` · `0.7.1-r2` · [Upstream](https://cooltools.readthedocs.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/cooltools/0.7.1-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `cooltools` · `0.7.1-r2`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/cooltools/0.7.1-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/cooltools) and [GHCR](https://github.com/taffish/cooltools/pkgs/container/cooltools).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
